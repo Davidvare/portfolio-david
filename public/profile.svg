@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="grad" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#1e1e1e" />
+      <stop offset="60%" stop-color="#111111" />
+      <stop offset="100%" stop-color="#050505" />
+    </radialGradient>
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix values="0 0 0 0 0.78  0 0 0 0 0.98  0 0 0 0 0.31  0 0 0 0.08 0" />
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.16 0" />
+    </filter>
+    <linearGradient id="stripe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f2e8" stop-opacity="0.0" />
+      <stop offset="50%" stop-color="#f5f2e8" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#f5f2e8" stop-opacity="0.0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#grad)" />
+  <rect width="600" height="800" filter="url(#noise)" />
+  <rect width="600" height="800" filter="url(#grain)" />
+
+  <!-- scan lines -->
+  <g opacity="0.06" fill="#fff">
+    <rect y="0" width="600" height="1" />
+    <rect y="6" width="600" height="1" />
+    <rect y="12" width="600" height="1" />
+  </g>
+
+  <!-- diagonal accent -->
+  <rect x="-100" y="300" width="800" height="200" fill="url(#stripe)" transform="rotate(-12 300 400)" />
+
+  <!-- initials -->
+  <g>
+    <text x="300" y="430"
+      font-family="Georgia, 'Instrument Serif', serif"
+      font-size="260"
+      font-style="italic"
+      font-weight="400"
+      fill="#e9e9e4"
+      text-anchor="middle"
+      dominant-baseline="middle"
+      opacity="0.95">DV</text>
+  </g>
+
+  <!-- technical annotations -->
+  <g font-family="'JetBrains Mono', 'Courier New', monospace" font-size="11" fill="#f5f2e8" letter-spacing="2">
+    <text x="28" y="40">DV-2026 / SUBJECT-01</text>
+    <text x="572" y="40" text-anchor="end">■ REC</text>
+  </g>
+  <g font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" fill="#666" letter-spacing="2">
+    <text x="28" y="770">PLACEHOLDER · REPLACE WITH PROFILE.JPG</text>
+    <text x="572" y="770" text-anchor="end">600×800</text>
+  </g>
+
+  <!-- corner ticks -->
+  <g stroke="#f5f2e8" stroke-width="1" fill="none">
+    <path d="M 20 20 L 20 50 M 20 20 L 50 20" />
+    <path d="M 580 20 L 580 50 M 580 20 L 550 20" />
+    <path d="M 20 780 L 20 750 M 20 780 L 50 780" />
+    <path d="M 580 780 L 580 750 M 580 780 L 550 780" />
+  </g>
+</svg>
